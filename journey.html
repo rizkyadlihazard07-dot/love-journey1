@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For my girlfriend ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#fff0f5,#ffc9dc);
+    min-height: 100vh;
+    color: #873c5c;
+    overflow-x: hidden;
+}
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.float {
+    position: absolute;
+    bottom: -50px;
+    animation: naik linear forwards;
+}
+
+@keyframes naik {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    width: min(92%,600px);
+    margin: 25px auto 100px;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.progress {
+    height: 9px;
+    background: #ffffff90;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#bar {
+    width: 10%;
+    height: 100%;
+    background: #ed6595;
+    transition: .5s;
+}
+
+.slide {
+    display: none;
+    background: #ffffffed;
+    border: 3px solid white;
+    border-radius: 28px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 12px 35px #b94f7540;
+    animation: masuk .5s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes masuk {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.emoji {
+    font-size: 60px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #e64f83;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+h2 {
+    color: #e64f83;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+button {
+    border: 0;
+    background: #ed6595;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 7px 4px;
+    transition: .2s;
+    box-shadow: 0 5px 12px #ed659540;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    background: #fff0f5;
+    color: #a34368;
+    border: 2px solid #ffd1e0;
+    box-shadow: none;
+}
+
+.option:hover {
+    background: #ffd5e5;
+}
+
+.note {
+    background: #fff0f5;
+    padding: 18px;
+    border-radius: 18px;
+    margin-top: 18px;
+}
+
+.result {
+    font-weight: bold;
+    color: #e64f83;
+    margin: 15px 0;
+    line-height: 1.6;
+    min-height: 25px;
+}
+
+.small {
+    font-size: 12px;
+    color: #b17a91;
+}
+
+.footer {
+    text-align: center;
+    margin: 25px 0;
+    font-size: 12px;
+}
+
+.music-player {
+    display: none;
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94%,430px);
+    z-index: 20;
+    background: #fff;
+    border: 2px solid #ffc9dc;
+    border-radius: 20px;
+    padding: 10px 14px;
+    box-shadow: 0 5px 25px #b94f7560;
+}
+
+.music-player.show {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.music-icon {
+    font-size: 27px;
+}
+
+.music-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.music-info b {
+    font-size: 13px;
+    display: block;
+    color: #d94379;
+}
+
+.music-info span {
+    font-size: 11px;
+    color: #b17a91;
+}
+
+.music-player button {
+    margin: 0;
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+#youtubePlayer {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: -10px;
+    bottom: 0;
+    opacity: .01;
+    pointer-events: none;
+}
+
+#flowerArea {
+    position: relative;
+    height: 310px;
+    background: linear-gradient(#fff0f5,#ffe0eb);
+    border: 2px dashed #f5a4c0;
+    border-radius: 22px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+#flower {
+    position: absolute;
+    font-size: 48px;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    left: 45%;
+    top: 40%;
+    transition: left .18s, top .18s;
+    touch-action: manipulation;
+}
+
+.flower-ground {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    font-size: 24px;
+    opacity: .5;
+    pointer-events: none;
+}
+
+.score-box {
+    background: #fff0f5;
+    padding: 16px;
+    border-radius: 18px;
+    margin: 15px 0;
+}
+
+.meter {
+    height: 12px;
+    background: #f8d5e2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+#loveMeter {
+    height: 100%;
+    width: 0;
+    background: #e64f83;
+    transition: .5s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<main>
+
+<div class="topline">
+    <span>💗 ARA'S LOVE ADVENTURE</span>
+    <span id="counter">01 / 09</span>
+</div>
+
+<div class="progress">
+    <div id="bar"></div>
+</div>
+
+
+<!-- SLIDE 1: PEMBUKAAN -->
+
+<section class="slide active">
+
+<div class="emoji">💌</div>
+
+<p>ATTENTION PLEASE!!! 🚨</p>
+
+<h1>haloo, sayangg! ❤️</h1>
+
+<h2>A Special Journey For You</h2>
+
+<p>
+ Azzahra Aurel.
+<br><br>
+akuu punya sesuatu buat kamu.
+bukan hadiah mahal sih
+</p>
+
+<p>
+aku cuma mau ajak kamu
+masuk ke sebuah petualangan kecil
+yang aku bikin khusus kamu
+</p>
+
+<div class="note">
+<p>
+⚠️ PERINGATAN:
+<br>
+bisa menyebabkan salting,
+sayang, dan minta peluk.
+</p>
+</div>
+
+<h2>🎵 Sebelum mulai...</h2>
+
+<p>
+ada lagu yang ingin aku putarkan
+untuk menemani perjalanan kita.
+</p>
+
+<button onclick="startMusic()">
+▶ PUTAR PERFECT - ED SHEERAN
+</button>
+
+<p class="small" id="musicStatus">
+Tekan tombol untuk memulai musik.
+</p>
+
+<button onclick="startAdventure()">
+MULAI PETUALANGAN 💗
+</button>
+
+</section>
+
+
+<!-- SLIDE 2: PERTANYAAN -->
+
+<section class="slide">
+
+<div class="emoji">🤨</div>
+
+<h1>PERTANYAAN PERTAMA!</h1>
+
+<p>
+sayangg, menurut kamu...
+siapa manusia paling beruntung
+di dunia ini?
+</p>
+
+<button class="option"
+onclick="choose(2,2,'WKWKWK! boleh juga. Tapi sebenernya aku yang paling beruntung karena bisa punya kamuu kak egin. 🥹❤️')">
+aku dong! bisa punya kamu 😎
+</button>
+
+<button class="option"
+onclick="choose(2,3,'BENARRR! kita berdua emang seberuntung itu wkwk muahh. 💗')">
+Kita berdua! 🥰
+</button>
+
+<button class="option"
+onclick="choose(2,1,'Hmmm, jawabannya mencurigakan. Tapi tetap aku sihh! 🤣')">
+Rahasiaaa 🤭
+</button>
+
+<div class="result" id="r2"></div>
+
+</section>
+
+
+<!-- SLIDE 3: TEBAK-TEBAKAN -->
+
+<section class="slide">
+
+<div class="emoji">🧠</div>
+
+<h1>TES KECERDASAN CINTA</h1>
+
+<p>
+ada satu hal yang kalau dibagikan
+justru semakin bertambah.
+apa hayo?
+</p>
+
+<button class="option"
+onclick="choose(3,0,'SALAHHH! Kalau uang mah bakal berkurang gak si 😭')">
+Uang 💸
+</button>
+
+<button class="option"
+onclick="choose(3,3,'PINTARRR! pacar gw emang pinter bet . ❤️')">
+Rasa sayang ❤️
+</button>
+
+<button class="option"
+onclick="choose(3,1,'WKWKWK! makanan juga abis kalo di makan 🍜')">
+Makanan 🍜
+</button>
+
+<div class="result" id="r3"></div>
+
+</section>
+
+
+<!-- SLIDE 4: GAME MENANGKAP BUNGA -->
+
+<section class="slide">
+
+<div class="emoji">🌷</div>
+
+<h1>MISSION: TANGKAP BUNGANYA YAA!</h1>
+
+<p>
+sayangg! Ada bunga spesial buat kamu.
+aapi bunga ini pemalu dan suka kabur!
+</p>
+
+<p>
+tangkap bunga itu sebanyak
+<b>5 kali</b> untuk mendapatkan
+hadiah rahasia. 🤭
+</p>
+
+<div class="score-box">
+<h2 id="flowerScore">🌸 0 / 5</h2>
+<p id="flowerMessage">
+Ayo tangkap bunganya!
+</p>
+</div>
+
+<div id="flowerArea">
+
+<button id="flower" onclick="catchFlower()">
+🌷
+</button>
+
+<div class="flower-ground">
+🌱🌿🌱🌿🌱🌿🌱
+</div>
+
+</div>
+
+<button onclick="giveUpFlower()">
+AKU MENYERAH WKWKWK 😭
+</button>
+
+<p class="small">
+Tenang.. gak ada jawaban yg salah di sini.
+</p>
+
+</section>
+
+
+<!-- SLIDE 5: DATE IMPIAN -->
+
+<section class="slide">
+
+<div class="emoji">🧸</div>
+
+<h1>ANDAIKAN KITA BISA...</h1>
+
+<p>
+Kalau suatu hari kita punya
+waktu seharian penuh,
+kamu mau menghabiskannya bagaimana?
+</p>
+
+<button class="option"
+onclick="choose(5,3,'aku juga mau lagi, ngebayangin nya aja seru bet . 🌅')">
+Jalan sore keliling kota 🌅
+</button>
+
+<button class="option"
+onclick="choose(5,2,'makan yg banyak samapi bener2 gak kuat, menggembul bersama! 🍜')">
+Kulineran berdua 🍜
+</button>
+
+<button class="option"
+onclick="choose(5,3,'Ini sih favoritku. gak harus kemana2 yg penting di peluk. 🥹')">
+Nonton sambil cuddle 🧸
+</button>
+
+<div class="result" id="r5"></div>
+
+</section>
+
+
+<!-- SLIDE 6: PERTANYAAN ROMANTIS -->
+
+<section class="slide">
+
+<div class="emoji">🥺</div>
+
+<h1>AKU MAU TANYA LAGI</h1>
+
+<p>
+Kalo suatu saat aku gak baik2 aja apa yg kamu lakuin
+</p>
+
+<button class="option"
+onclick="choose(6,3,'aku emang butuh itu banget sih, makasih ya untung tetep tinggal dan ada. ❤️')">
+Menemani dan mendengarkan 🫶
+</button>
+
+<button class="option"
+onclick="choose(6,3,'kadang pelukan emang bisa membuat dunia terasa sedikit lebih baik. 🥹')">
+Memberikan pelukan hangat 🤗
+</button>
+
+<button class="option"
+onclick="choose(6,2,'WKWK! menghibur dengan cara tersendiri juga salah satu hal romantis')">
+ngajak bercanda sampai tertawa 
+</button>
+
+<div class="result" id="r6"></div>
+
+</section>
+
+
+<!-- SLIDE 7: SURAT CINTA -->
+
+<section class="slide">
+
+<div class="emoji">💗</div>
+
+<h1>SEDIKIT SURAT UNTUK KAMUU</h1>
+
+<div class="note">
+
+<p>
+Hai sayangg
+</p>
+
+<p>
+terima kasih sudah hadir
+dalam perjalanan hidupku.
+</p>
+
+<p>
+terima kasih untuk setiap tawa,
+setiap cerita, perhatian,
+dan waktu yang sudah kamu berikan.
+</p>
+
+<p>
+Aku tahu kita bukan manusia sempurna.
+Akan ada hari ketika kita berbeda pendapat,
+saling kesal, atau mungkin tidak saling memahami.
+</p>
+
+<p>
+Tapi aku berharap kita selalu punya alasan
+untuk saling mendengarkan,
+saling memperbaiki diri,
+dan tetap memilih satu sama lain.
+</p>
+
+<h2>
+aku senang banget ada kamu di hidup ku. ❤️
+</h2>
+
+</div>
+
+<button onclick="choose(7,3,'surat sederhana yg di isi penuh cinta, untuk mu azzahra. 💌')">
+AKU TERIMA SURATNYA 💌
+</button>
+
+<div class="result" id="r7"></div>
+
+</section>
+
+
+<!-- SLIDE 8: HARAPAN -->
+
+<section class="slide">
+
+<div class="emoji">🌙</div>
+
+<h1>UNTUK CERITA KITA SELANJUTNYA</h1>
+
+<p>
+Kalau aku boleh meminta satu hal
+untuk masa depan kita...
+</p>
+
+<p>
+aku mau kita punya lebih banyak
+waktu untuk saling mengenal,
+lebih banyak tempat untuk dikunjungi,
+dan lebih banyak cerita untuk dikenang.
+</p>
+
+<h2>
+Apa yang kamu pilih?
+</h2>
+
+<button class="option"
+onclick="choose(8,3,'semoga kita punya banyak kenangan indah yang bisa diceritakan lagi nanti. 📸')">
+mengumpulkan banyak kenangan 📸
+</button>
+
+<button class="option"
+onclick="choose(8,3,'semoga kita selalu jadi tim yang selalu mendukung dalam keadaan apa pun. 🌱')">
+tumbuh bersama 🌱
+</button>
+
+<button class="option"
+onclick="choose(8,3,'PAKET LENGKAP! Aku juga mau semuanya bersama kamuu. 🥹❤️')">
+SEMUA BERSAMA KAMUU! 💗
+</button>
+
+<div class="result" id="r8"></div>
+
+</section>
+
+
+<!-- SLIDE 9: ENDING -->
+
+<section class="slide">
+
+<div class="emoji" id="endingEmoji">
+💗🥹💗
+</div>
+
+<h1 id="endingTitle">
+SEBUAH PESAN UNTUK kak eginn
+</h1>
+
+<h2 id="endingSubtitle">
+My Favorite Person ❤️
+</h2>
+
+<div class="score-box">
+
+<h2 id="endingLabel">
+HASIL PETUALANGAN
+</h2>
+
+<div class="meter">
+<div id="loveMeter"></div>
+</div>
+
+<p id="finalText"></p>
+
+</div>
+
+<div class="note">
+
+<p>
+makasih yaa sudah menyelesaikan
+petualangan kecil ini.
+</p>
+
+<p>
+Ingat, sayangg...
+</p>
+
+<h2>
+Kamu adalah seseorang
+yang sangat berarti. ❤️
+</h2>
+
+<p>
+I LOVE YOU, SAYANGG! 🧸💕
+</p>
+
+</div>
+
+<div class="emoji">💐🫶🏻💐</div>
+
+<h2>END OF STORY...</h2>
+
+<p>
+tapi semoga bukan akhir
+dari cerita kita.
+</p>
+
+<button onclick="celebrate()">
+KIRIM 1000 HATI! 💌
+</button>
+
+<div class="result" id="ending"></div>
+
+<button onclick="restart()">
+ULANGI PETUALANGAN 🔁
+</button>
+
+</section>
+
+
+<div class="footer">
+Made with love, specially for Azzahra Aurel. 💗
+</div>
+
+</main>
+
+
+<!-- PEMUTAR MUSIK TETAP DI LAYAR -->
+
+<div class="music-player" id="musicPlayer">
+
+<div class="music-icon">🎵</div>
+
+<div class="music-info">
+<b>Perfect - Ed Sheeran</b>
+<span>Special song for you ❤️</span>
+</div>
+
+<button onclick="toggleMusic()" id="musicButton">
+PAUSE ⏸
+</button>
+
+</div>
+
+<div id="youtubePlayer"></div>
+
+
+<script>
+
+// ============================
+// SISTEM DASAR
+// ============================
+
+let current = 0;
+let score = 0;
+let answered = {};
+
+const slides = document.querySelectorAll(".slide");
+const total = slides.length;
+
+let flowerCount = 0;
+let flowerTimer = null;
+let flowerFinished = false;
+let musicStarted = false;
+let player = null;
+
+function showSlide(n) {
+
+    slides[current].classList.remove("active");
+
+    current = n;
+
+    slides[current].classList.add("active");
+
+    document.getElementById("counter").innerText =
+    String(current+1).padStart(2,"0") +
+    " / " + String(total).padStart(2,"0");
+
+    document.getElementById("bar").style.width =
+    ((current+1)/total*100) + "%";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+function autoNext() {
+
+    setTimeout(() => {
+
+        if(current < total-1) {
+            showSlide(current+1);
+        }
+
+    }, 4300);
+
+}
+
+
+// ============================
+// MUSIK YOUTUBE
+// ============================
+
+function startMusic() {
+
+    if(musicStarted) {
+
+        if(player && player.playVideo) {
+            player.playVideo();
+        }
+
+        return;
+    }
+
+    musicStarted = true;
+
+    document.getElementById("musicStatus").innerText =
+    "Musik sedang disiapkan... 🎵";
+
+    document.getElementById("musicPlayer")
+    .classList.add("show");
+
+    const iframe = document.createElement("iframe");
+
+    iframe.id = "ytMusic";
+    iframe.width = "1";
+    iframe.height = "1";
+
+    iframe.src =
+    "https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&controls=1&playsinline=1&enablejsapi=1";
+
+    iframe.allow =
+    "autoplay; encrypted-media";
+
+    iframe.style.position = "fixed";
+    iframe.style.left = "-10px";
+    iframe.style.bottom = "0";
+    iframe.style.opacity = "0.01";
+
+    document.body.appendChild(iframe);
+
+    player = {
+        playVideo: function() {
+            iframe.contentWindow.postMessage(
+                JSON.stringify({
+                    event:"command",
+                    func:"playVideo",
+                    args:[]
+                }),
+                "*"
+            );
+        },
+
+        pauseVideo: function() {
+            iframe.contentWindow.postMessage(
+                JSON.stringify({
+                    event:"command",
+                    func:"pauseVideo",
+                    args:[]
+                }),
+                "*"
+            );
+        }
+    };
+
+    document.getElementById("musicButton").innerText =
+    "PAUSE ⏸";
+
+    document.getElementById("musicStatus").innerText =
+    "Semoga lagunya menemani kamu sampai akhir. ❤️";
+
+}
+
+function toggleMusic() {
+
+    if(!player) return;
+
+    const btn = document.getElementById("musicButton");
+
+    if(btn.innerText.includes("PAUSE")) {
+
+        player.pauseVideo();
+
+        btn.innerText = "PLAY ▶";
+
+    } else {
+
+        player.playVideo();
+
+        btn.innerText = "PAUSE ⏸";
+
+    }
+
+}
+
+
+// ============================
+// MULAI PETUALANGAN
+// ============================
+
+function startAdventure() {
+
+    if(!musicStarted) {
+
+        alert("Putar dulu lagu untuk menemani petualangan ini ya! ❤️");
+
+        return;
+
+    }
+
+    showSlide(1);
+
+}
+
+
+// ============================
+// SISTEM JAWABAN OTOMATIS
+// ============================
+
+function choose(id,points,message) {
+
+    if(answered[id]) return;
+
+    answered[id] = true;
+
+    score += points;
+
+    document.getElementById("r"+id).innerText =
+    message;
+
+    burst(15);
+
+    autoNext();
+
+}
+
+
+// ============================
+// GAME MENANGKAP BUNGA
+// ============================
+
+const flower = document.getElementById("flower");
+const flowerArea = document.getElementById("flowerArea");
+
+function moveFlower() {
+
+    if(flowerFinished) return;
+
+    const maxX =
+    flowerArea.clientWidth - 65;
+
+    const maxY =
+    flowerArea.clientHeight - 95;
+
+    const x = Math.random()*Math.max(10,maxX);
+    const y = Math.random()*Math.max(10,maxY);
+
+    flower.style.left = x+"px";
+    flower.style.top = y+"px";
+
+}
+
+function startFlowerGame() {
+
+    flowerCount = 0;
+    flowerFinished = false;
+
+    document.getElementById("flowerScore").innerText =
+    "🌸 0 / 5";
+
+    document.getElementById("flowerMessage").innerText =
+    "Ayo tangkap bunganya!";
+
+    flower.disabled = false;
+
+    moveFlower();
+
+    clearInterval(flowerTimer);
+
+    flowerTimer = setInterval(moveFlower,950);
+
+}
+
+function catchFlower() {
+
+    if(flowerFinished) return;
+
+    flowerCount++;
+
+    document.getElementById("flowerScore").innerText =
+    "🌸 "+flowerCount+" / 5";
+
+    burst(8);
+
+    if(flowerCount === 1) {
+
+        document.getElementById("flowerMessage").innerText =
+        "Wah, hampir aja! 🤭";
+
+    }
+
+    else if(flowerCount === 2) {
+
+        document.getElementById("flowerMessage").innerText =
+        "pacarku ternyata jago juga! 🌷";
+
+    }
+
+    else if(flowerCount === 3) {
+
+        document.getElementById("flowerMessage").innerText =
+        "sedikit lagi cantik! 💗";
+
+    }
+
+    else if(flowerCount === 4) {
+
+        document.getElementById("flowerMessage").innerText =
+        "SATU LAGI! SEMANGAT YAA! 🥹";
+
+    }
+
+    if(flowerCount >= 5) {
+
+        finishFlower(true);
+
+    } else {
+
+        moveFlower();
+
+    }
+
+}
+
+function finishFlower(success) {
+
+    if(flowerFinished) return;
+
+    flowerFinished = true;
+
+    clearInterval(flowerTimer);
+
+    flower.disabled = true;
+
+    if(success) {
+
+        score += 5;
+
+        document.getElementById("flowerMessage").innerText =
+        "🌹 SELAMAT SAYANGG! Kamu berhasil nangkap bunganya! Tapi sebenarnya bunga ini kabur karena malu ketemu cewe cantik. 🥹❤️";
+
+        flower.innerText = "💐";
+
+    } else {
+
+        document.getElementById("flowerMessage").innerText =
+        "gapapa kok sayang, Kamu nggak perlu mengejar bunga, karena kamu sendiri juga sudah indah. 🌷❤️";
+
+        flower.innerText = "🌸";
+
+    }
+
+    burst(40);
+
+    setTimeout(() => {
+
+        showSlide(4);
+
+    },4000);
+
+}
+
+function giveUpFlower() {
+
+    finishFlower(false);
+
+}
+
+
+// ============================
+// ENDING BERBEDA
+// ============================
+
+function showEnding() {
+
+    let title;
+    let subtitle;
+    let emoji;
+    let message;
+
+    if(score >= 17) {
+
+        title = "ENDING: ARAA MY EVERYTHING";
+
+        subtitle = "Kamu berhasil membuatku jatuh cinta berkali-kali. 💞";
+
+        emoji = "💞🥹💞";
+
+        message = `
+WAAAAH! KAK EGINN ADALAH PEMENANGNYA!
+
+Kamu berhasil membuka ending paling spesial.
+
+Kalau aku boleh memilih,
+aku ingin terus punya kesempatan
+untuk mengenalmu lebih dalam.
+
+aku ingin melihat senyummu,
+mendengarkan ceritamu,
+menemani hari-harimu,
+dan mengumpulkan banyak kenangan.
+
+aku nggak menjanjikan semuanya
+akan selalu sempurna.
+
+Tapi aku ingin terus belajar
+menjadi seseorang yang lebih baik
+untuk kita.
+
+Terima kasih sudah menjadi diri kamu yg apa adanya namnun istimewa.
+
+I LOVE YOU SO MUCHh SAYANGG! ❤️
+`;
+
+    }
+
+    else if(score >= 10) {
+
+        title = "ENDING: MY FAVORITE GIRL";
+
+        subtitle = "Sederhana, tapi selalu istimewa. 💗";
+
+        emoji = "💗🌷💗";
+
+        message = `
+Hai sayangg!
+
+Ternyata kamu punya sisi romantis
+yang mungkin selama ini kamu sembunyiin
+
+aku senang bisa berbagi cerita
+dan membuat kenangan bersamamu.
+
+semoga kita selalu punya alasan
+untuk tertawa bersama,
+saling memahami,
+dan saling menyemangati.
+
+aku nggak butuh sesuatu yang berlebihan.
+
+Aku cuma senang kalau ada kamu.
+
+YOU ARE SPECIAL TO ME! ❤️
+`;
+
+    }
+
+    else {
+
+        title = "ENDING: ARA SI PALING JAIM";
+
+        subtitle = "Malu-malu tapi tetap kesayanganku! 🤭";
+
+        emoji = "😚💘😚";
+
+        message = `
+WKWKWK!
+
+kamuu ternyata jago kali ya
+menyembunyikan sisi romantisnya.
+
+Tapi nggak apa-apa.
+
+Kamu nggak harus menjawab semuanya
+dengan sempurna.
+
+aku cuma mau kamu tau
+bahwa kehadiranmu tetap berarti.
+
+gak peduli berapa poin yang kamu dapat,
+kamu tetap punya tempat spesial
+dalam cerita ini.
+
+Sekarang sini, peluk dulu! 🤗❤️
+
+I LOVE YOU, ARA!
+`;
+
+    }
+
+    document.getElementById("endingTitle").innerText =
+    title;
+
+    document.getElementById("endingSubtitle").innerText =
+    subtitle;
+
+    document.getElementById("endingEmoji").innerText =
+    emoji;
+
+    document.getElementById("finalText").innerText =
+    message;
+
+    document.getElementById("loveMeter").style.width =
+    Math.min(score/20*100,100)+"%";
+
+    document.getElementById("endingLabel").innerText =
+    "POIN BUCIN ARA: "+score;
+
+    showSlide(8);
+
+}
+
+
+// ============================
+// ANIMASI HATI
+// ============================
+
+function burst(n=12) {
+
+    for(let i=0;i<n;i++) {
+        createHeart();
+    }
+
+}
+
+function createHeart() {
+
+    const h = document.createElement("div");
+
+    h.className = "float";
+
+    h.innerText = [
+        "❤️","💗","💕","💖",
+        "🥰","🌸","🌷","🧸"
+    ][Math.floor(Math.random()*8)];
+
+    h.style.left =
+    Math.random()*100+"vw";
+
+    h.style.fontSize =
+    (18+Math.random()*25)+"px";
+
+    h.style.animationDuration =
+    (3+Math.random()*4)+"s";
+
+    document.getElementById("hearts")
+    .appendChild(h);
+
+    setTimeout(() => h.remove(),7000);
+
+}
+
+
+// ============================
+// 1000 HATI
+// ============================
+
+function celebrate() {
+
+    for(let i=0;i<100;i++) {
+
+        setTimeout(createHeart,i*35);
+
+    }
+
+    document.getElementById("ending").innerText =
+    "1000 HATI BERHASIL DIKIRIM UNTUK ARAA! 💗💗💗";
+
+}
+
+
+// ============================
+// ULANG PETUALANGAN
+// ============================
+
+function restart() {
+
+    score = 0;
+
+    answered = {};
+
+    flowerCount = 0;
+
+    flowerFinished = false;
+
+    clearInterval(flowerTimer);
+
+    document.querySelectorAll(".result")
+    .forEach(el => el.innerText="");
+
+    document.getElementById("ending").innerText="";
+
+    document.getElementById("loveMeter").style.width =
+    "0%";
+
+    flower.innerText = "🌷";
+
+    flower.disabled = false;
+
+    startFlowerGame();
+
+    showSlide(0);
+
+}
+
+
+// ============================
+// OTOMATIS PINDAH KE GAME
+// ============================
+
+const originalShowSlide = showSlide;
+
+showSlide = function(n) {
+
+    originalShowSlide(n);
+
+    if(n === 3) {
+
+        startFlowerGame();
+
+    }
+
+    if(n === 8) {
+
+        showEnding();
+
+    }
+
+};
+
+
+// ============================
+// HATI TERBANG OTOMATIS
+// ============================
+
+setInterval(createHeart,1100);
+
+</script>
+
+</body>
+</html>
